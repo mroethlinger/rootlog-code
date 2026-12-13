@@ -1,0 +1,8 @@
+---
+name: answer-style
+description: How answers should look
+---
+
+Keep answers short, always put commands in code blocks.
+
+**Why:** <REASON>

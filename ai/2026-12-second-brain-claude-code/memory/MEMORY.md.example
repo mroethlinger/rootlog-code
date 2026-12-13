@@ -1,0 +1,3 @@
+<!-- Index: one line per fact. Only this file is always loaded. -->
+- [Answer style](answer-style.md) — short, commands as code blocks
+- [Home server](home-server.md) — <HOSTNAME>, <PURPOSE>
