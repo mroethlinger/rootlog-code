@@ -1,0 +1,6 @@
+template:
+  - binary_sensor:
+      - name: Washer finished
+        unique_id: waschmaschine_fertig
+        device_class: door
+        state: "{{ is_state('input_boolean.waschmaschine_ansage', 'on') }}"

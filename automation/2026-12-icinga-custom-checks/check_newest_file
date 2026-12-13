@@ -1,0 +1,30 @@
+#!/bin/bash
+# Checks whether the newest file in a directory is recent enough
+export LC_ALL=C
+DIR="" MAX=26
+
+usage() { echo "UNKNOWN - usage: $0 --dir PATH [--max-hours N]"; exit 3; }
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --dir)       [ $# -ge 2 ] || usage; DIR="$2"; shift 2 ;;
+    --max-hours) [ $# -ge 2 ] || usage; MAX="$2"; shift 2 ;;
+    *) usage ;;
+  esac
+done
+
+# Always validate input: accept allowed values only
+[[ "$DIR" =~ ^/[A-Za-z0-9_./-]+$ ]] || usage
+[[ "$MAX" =~ ^[0-9]{1,5}$ ]] || usage
+[ -d "$DIR" ] && [ -r "$DIR" ] && [ -x "$DIR" ] || { echo "UNKNOWN - cannot read $DIR"; exit 3; }
+
+NEWEST=$(find "$DIR" -maxdepth 1 -type f -size +0 -printf '%T@\n' | sort -nr | head -n 1)
+[ -n "$NEWEST" ] || { echo "CRITICAL - no non-empty file in $DIR"; exit 2; }
+
+AGE=$(( ($(date +%s) - ${NEWEST%.*}) / 3600 ))
+PERF="age_hours=${AGE};;$((10#$MAX));0"
+
+if [ "$AGE" -ge "$((10#$MAX))" ]; then
+  echo "CRITICAL - newest file is ${AGE}h old | $PERF"; exit 2
+fi
+echo "OK - newest file is ${AGE}h old | $PERF"; exit 0

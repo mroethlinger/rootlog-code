@@ -1,0 +1,10 @@
+alias: Pump plug unreachable
+triggers:
+  - trigger: state
+    entity_id: sensor.plug_pumpe_power
+    to: unavailable
+    for: "00:10:00"
+actions:
+  - action: notify.mobile_app_my_phone
+    data:
+      message: The pump's plug is no longer responding.

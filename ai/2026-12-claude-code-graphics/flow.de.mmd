@@ -1,0 +1,6 @@
+flowchart LR
+  A[Rechner] -->|täglich| B[(NAS)]
+  B -->|wöchentlich| C[Externe Platte]
+  B -->|verschlüsselt| D[Cloud-Speicher]
+  B --> E{Sicherung ok?}
+  E -->|nein| F[Meldung aufs Handy]

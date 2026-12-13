@@ -1,0 +1,9 @@
+#!/bin/sh
+# /usr/local/bin/display  on|off|status
+export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0
+case "$1" in
+  on)  exec wlr-randr --output HDMI-A-1 --on ;;
+  off) exec wlr-randr --output HDMI-A-1 --off ;;
+  status) wlr-randr | grep -E "^HDMI|Enabled" ;;
+  *) echo "usage: display on|off|status" >&2; exit 2 ;;
+esac

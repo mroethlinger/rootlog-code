@@ -1,0 +1,11 @@
+# ~/.config/labwc/autostart
+(
+  while true; do
+    chromium --ozone-platform=wayland --kiosk --password-store=basic --no-first-run \
+      --noerrdialogs --disable-infobars --disable-session-crashed-bubble \
+      --disable-extensions --enable-low-end-device-mode --process-per-site \
+      --renderer-process-limit=1 --disable-background-networking --disable-sync \
+      http://127.0.0.1:8080/
+    sleep 5
+  done
+) >/tmp/kiosk.log 2>&1 &

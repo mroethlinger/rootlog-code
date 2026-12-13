@@ -1,0 +1,6 @@
+flowchart LR
+  A[Computer] -->|daily| B[(NAS)]
+  B -->|weekly| C[External disk]
+  B -->|encrypted| D[Cloud storage]
+  B --> E{Backup ok?}
+  E -->|no| F[Message to phone]

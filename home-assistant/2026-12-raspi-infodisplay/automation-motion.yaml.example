@@ -1,0 +1,20 @@
+- id: infodisplay_bewegung_flur
+  alias: Infodisplay bei Bewegung im Flur
+  mode: restart
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.bewegung_flur
+      to: "on"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.infodisplay_display
+    - wait_for_trigger:
+        - trigger: state
+          entity_id: binary_sensor.bewegung_flur
+          to: "off"
+          for: "00:05:00"
+      timeout: "00:30:00"
+    - action: switch.turn_off
+      target:
+        entity_id: switch.infodisplay_display

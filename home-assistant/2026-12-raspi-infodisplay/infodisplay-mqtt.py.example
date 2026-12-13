@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Display on/off via MQTT. 'infodisplay-mqtt.py setup' asks for the MQTT login."""
+import getpass
+import json
+import os
+import subprocess
+import sys
+
+CONF = os.path.expanduser("~/.config/infodisplay-mqtt.json")
+CMD, STATE, AVAIL = "infodisplay/power", "infodisplay/state", "infodisplay/available"
+DISCOVERY = "homeassistant/switch/infodisplay/config"
+
+
+def setup():
+    user = input("MQTT user [infodisplay]: ").strip() or "infodisplay"
+    password = getpass.getpass("Password: ")
+    os.makedirs(os.path.dirname(CONF), exist_ok=True)
+    fd = os.open(CONF, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump({"host": "192.0.2.10", "user": user, "password": password}, f)
+    subprocess.run(["sudo", "systemctl", "restart", "infodisplay-mqtt"], check=True)
+    print("Saved, service restarted.")
+
+
+def display(arg):
+    return subprocess.run(["/usr/local/bin/display", arg], capture_output=True, text=True)
+
+
+def publish_state(client):
+    out = display("status")
+    if out.returncode == 0:
+        state = "ON" if "Enabled: yes" in out.stdout else "OFF"
+        client.publish(STATE, state, retain=True)
+
+
+def on_connect(client, userdata, flags, reason, properties):
+    print("connect:", reason, flush=True)
+    if reason.is_failure:
+        return
+    client.publish(DISCOVERY, json.dumps({
+        "name": "Display", "unique_id": "infodisplay_power",
+        "command_topic": CMD, "state_topic": STATE, "availability_topic": AVAIL,
+        "device": {"identifiers": ["infodisplay"], "name": "Infodisplay"},
+    }), retain=True)
+    client.publish(AVAIL, "online", retain=True)
+    client.subscribe(CMD)
+    publish_state(client)
+
+
+def on_message(client, userdata, msg):
+    payload = msg.payload.decode(errors="ignore").strip().upper()
+    if payload in ("ON", "OFF"):
+        result = display(payload.lower())
+        print(payload, "rc=", result.returncode, result.stderr.strip(), flush=True)
+        publish_state(client)
+
+
+def main():
+    import paho.mqtt.client as mqtt
+
+    with open(CONF) as f:
+        conf = json.load(f)
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="infodisplay")
+    client.username_pw_set(conf["user"], conf["password"])
+    client.will_set(AVAIL, "offline", retain=True)
+    client.on_connect = on_connect
+    client.on_message = on_message
+    client.connect_async(conf["host"], 1883)
+    client.loop_forever(retry_first_connection=True)
+
+
+if __name__ == "__main__":
+    setup() if sys.argv[1:] == ["setup"] else main()

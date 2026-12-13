@@ -1,0 +1,2 @@
+# Only if the check really needs root. Edit with: visudo -f /etc/sudoers.d/icinga-newest-file
+nagios ALL=(root) NOPASSWD: /usr/lib/nagios/plugins/check_newest_file --dir /var/backups/db --max-hours 26

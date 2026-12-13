@@ -1,0 +1,14 @@
+alias: Waschmaschine Ansage auslösen
+triggers:
+  - trigger: state
+    entity_id: input_boolean.waschmaschine_laeuft
+    from: "on"
+    to: "off"
+actions:
+  - action: input_boolean.turn_on
+    target:
+      entity_id: input_boolean.waschmaschine_ansage
+  - delay: "00:00:10"
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.waschmaschine_ansage

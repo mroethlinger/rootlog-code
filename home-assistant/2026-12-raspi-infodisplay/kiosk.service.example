@@ -1,0 +1,23 @@
+# /etc/systemd/system/kiosk.service
+[Unit]
+Description=Infodisplay kiosk (labwc + Chromium)
+After=systemd-user-sessions.service network-online.target
+Wants=network-online.target
+Conflicts=getty@tty1.service
+
+[Service]
+User=pi
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+StandardInput=tty
+StandardOutput=journal
+UtmpIdentifier=tty1
+Environment=XDG_SESSION_TYPE=wayland LIBSEAT_BACKEND=logind
+ExecStartPre=+/usr/bin/chvt 1
+ExecStart=/usr/bin/labwc
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

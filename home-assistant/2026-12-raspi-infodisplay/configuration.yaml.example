@@ -1,0 +1,9 @@
+# configuration.yaml
+homeassistant:
+  auth_providers:
+    - type: trusted_networks
+      trusted_networks:
+        - 192.0.2.50/32          # only the Pi
+      trusted_users:
+        192.0.2.50/32: USER_ID   # a dedicated user without admin rights
+    - type: homeassistant

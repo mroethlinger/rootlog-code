@@ -1,0 +1,22 @@
+// Step 3b: check executed on the agent (command_endpoint)
+object Endpoint "web01.example.org" {
+}
+
+object Zone "web01.example.org" {
+  endpoints = [ "web01.example.org" ]
+  parent = "master"
+}
+
+object Host "web01.example.org" {
+  check_command = "hostalive"
+  address = "192.0.2.10"
+  vars.agent_endpoint = name
+  vars.backup_dir = "/var/backups/db"
+}
+
+apply Service "backup-age" {
+  check_command = "newest_file"
+  command_endpoint = host.vars.agent_endpoint
+  vars.newest_file_dir = host.vars.backup_dir
+  assign where host.vars.agent_endpoint && host.vars.backup_dir
+}

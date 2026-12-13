@@ -1,0 +1,10 @@
+alias: Pumpensteckdose nicht erreichbar
+triggers:
+  - trigger: state
+    entity_id: sensor.plug_pumpe_power
+    to: unavailable
+    for: "00:10:00"
+actions:
+  - action: notify.mobile_app_mein_handy
+    data:
+      message: Die Steckdose der Pumpe meldet sich nicht mehr.
