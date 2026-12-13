@@ -34,3 +34,9 @@ So standardnah wie möglich: POSIX-sh/Bash, Python-Standardbibliothek, sauberes 
 
 ## Git
 Commit und Push nur auf Anweisung.
+
+## Erst bei Veröffentlichung
+Das Repo ist öffentlich (seit 2026-12-13). Ein Artikel-Ordner wird erst gepusht, wenn der Artikel erschienen ist.
+
+## Hinweis im Blog
+Jeder Artikel mit Ordner bekommt in DE und EN je zwei Absätze (CSS-Klasse `repo-hint`): nach dem ersten Absatz und vor dem KI-Hinweis, mit Link auf den Ordner.
