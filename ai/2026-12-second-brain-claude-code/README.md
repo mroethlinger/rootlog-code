@@ -2,7 +2,9 @@
 
 # My second brain: a memory for the AI that belongs to me
 
-Published: 2026-12-07 · Article: [English](https://www.xabasul.de/en/2026/ai/second-brain-mit-claude-code-aufbauen/) · [Deutsch](https://www.xabasul.de/2026/ai/second-brain-mit-claude-code-aufbauen/)
+Published: 2026-12-07
+
+📖 **Read the article on the blog:** [My second brain: a memory for the AI that belongs to me](https://www.xabasul.de/en/2026/ai/second-brain-mit-claude-code-aufbauen/) ([in German](https://www.xabasul.de/2026/ai/second-brain-mit-claude-code-aufbauen/))
 
 Prompts and templates for building a second brain from Markdown files with Claude Code. The prompts set up the structure, get to know you and import your existing material. The templates show the rules file and the memory format.
 
@@ -28,3 +30,7 @@ Prompts and templates for building a second brain from Markdown files with Claud
 - Remove the `.example` suffix.
 - Set language and scope (private **or** work, never both) in prompt 1 and `CLAUDE.md`.
 - Replace the placeholders in angle brackets.
+
+---
+
+⬅️ **Back to the article:** [My second brain: a memory for the AI that belongs to me](https://www.xabasul.de/en/2026/ai/second-brain-mit-claude-code-aufbauen/)

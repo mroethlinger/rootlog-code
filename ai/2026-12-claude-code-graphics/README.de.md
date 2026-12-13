@@ -2,7 +2,9 @@
 
 # Claude Code Desktop Tipps: bessere Grafiken
 
-Erschienen: 2026-12-10 · Artikel: [Deutsch](https://www.xabasul.de/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/) · [English](https://www.xabasul.de/en/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/)
+Erschienen: 2026-12-10
+
+📖 **Zum Artikel im Blog:** [Claude Code Desktop Tipps: bessere Grafiken](https://www.xabasul.de/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/) ([auf Englisch](https://www.xabasul.de/en/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/))
 
 Mermaid-Quelltext, Render-Skript und eine kleine draw.io-Datei für Diagramme, die Claude Code erzeugen und prüfen kann.
 
@@ -23,3 +25,7 @@ Mermaid-Quelltext, Render-Skript und eine kleine draw.io-Datei für Diagramme, d
 ## Vor der Nutzung anpassen
 
 Den Browserpfad in `puppeteer.json`, dann mit `PUPPETEER_CONFIG=puppeteer.json` starten.
+
+---
+
+⬅️ **Zurück zum Artikel:** [Claude Code Desktop Tipps: bessere Grafiken](https://www.xabasul.de/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/)

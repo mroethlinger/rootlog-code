@@ -2,7 +2,9 @@
 
 # Making a washing machine and dryer smart
 
-Published: 2026-12-08 · Article: [English](https://www.xabasul.de/en/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/) · [Deutsch](https://www.xabasul.de/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/)
+Published: 2026-12-08
+
+📖 **Read the article on the blog:** [Making a washing machine and dryer smart](https://www.xabasul.de/en/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/) ([in German](https://www.xabasul.de/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/))
 
 Home Assistant YAML that detects from a power-monitoring plug when the washing machine is done, then sends a push message or an Alexa announcement.
 
@@ -24,3 +26,7 @@ Home Assistant YAML that detects from a power-monitoring plug when the washing m
 ## Adjust before use
 
 Entity IDs, `notify.mobile_app_my_phone` and the power thresholds. Watch your own consumption curve first.
+
+---
+
+⬅️ **Back to the article:** [Making a washing machine and dryer smart](https://www.xabasul.de/en/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/)

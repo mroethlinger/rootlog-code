@@ -2,7 +2,9 @@
 
 # Waschmaschine und Trockner smart machen
 
-Erschienen: 2026-12-08 · Artikel: [Deutsch](https://www.xabasul.de/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/) · [English](https://www.xabasul.de/en/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/)
+Erschienen: 2026-12-08
+
+📖 **Zum Artikel im Blog:** [Waschmaschine und Trockner smart machen](https://www.xabasul.de/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/) ([auf Englisch](https://www.xabasul.de/en/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/))
 
 Home-Assistant-YAML, das über eine Messsteckdose erkennt, wann die Waschmaschine fertig ist, und dann eine Push-Nachricht oder Alexa-Ansage auslöst.
 
@@ -24,3 +26,7 @@ Home-Assistant-YAML, das über eine Messsteckdose erkennt, wann die Waschmaschin
 ## Vor der Nutzung anpassen
 
 Entitäts-IDs, `notify.mobile_app_mein_handy` und die Schwellwerte. Zuerst die eigene Verbrauchskurve ansehen.
+
+---
+
+⬅️ **Zurück zum Artikel:** [Waschmaschine und Trockner smart machen](https://www.xabasul.de/2026/home-assistant/waschmaschine-trockner-smart-machen-home-assistant/)

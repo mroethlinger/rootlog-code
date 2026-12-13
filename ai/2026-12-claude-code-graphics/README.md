@@ -2,7 +2,9 @@
 
 # Claude Code Desktop tips: better graphics
 
-Published: 2026-12-10 · Article: [English](https://www.xabasul.de/en/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/) · [Deutsch](https://www.xabasul.de/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/)
+Published: 2026-12-10
+
+📖 **Read the article on the blog:** [Claude Code Desktop tips: better graphics](https://www.xabasul.de/en/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/) ([in German](https://www.xabasul.de/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/))
 
 Mermaid source, render script and a minimal draw.io file for diagrams that Claude Code can generate and check.
 
@@ -23,3 +25,7 @@ Mermaid source, render script and a minimal draw.io file for diagrams that Claud
 ## Adjust before use
 
 The browser path in `puppeteer.json`, then run with `PUPPETEER_CONFIG=puppeteer.json`.
+
+---
+
+⬅️ **Back to the article:** [Claude Code Desktop tips: better graphics](https://www.xabasul.de/en/2026/ai/claude-code-desktop-tipps-grafiken-erstellen/)

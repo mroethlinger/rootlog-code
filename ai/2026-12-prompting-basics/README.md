@@ -2,7 +2,9 @@
 
 # Prompting with Purpose, part 1: the basics
 
-Published: 2026-12-11 · Article: [English](https://www.xabasul.de/en/2026/ai/prompten-grundlagen-tokens-bausteine/) · [Deutsch](https://www.xabasul.de/2026/ai/prompten-grundlagen-tokens-bausteine/)
+Published: 2026-12-11
+
+📖 **Read the article on the blog:** [Prompting with Purpose, part 1: the basics](https://www.xabasul.de/en/2026/ai/prompten-grundlagen-tokens-bausteine/) ([in German](https://www.xabasul.de/2026/ai/prompten-grundlagen-tokens-bausteine/))
 
 The improved example prompts from part 1 of the series, ready to copy and adapt.
 
@@ -19,3 +21,7 @@ The improved example prompts from part 1 of the series, ready to copy and adapt.
 ## Adjust before use
 
 Topic, audience, names and dates; replace `[Insert article]` with your text.
+
+---
+
+⬅️ **Back to the article:** [Prompting with Purpose, part 1: the basics](https://www.xabasul.de/en/2026/ai/prompten-grundlagen-tokens-bausteine/)

@@ -14,7 +14,7 @@ Snippets, Skripte, YAML und Prompts zu den Blogartikeln. Diese Regeln sind deuts
 Ein Ordner je Artikel: `<kategorie>/<JJJJ-MM>-<kurzer-slug>/` (Monat der Veröffentlichung; Slug klein, mit Bindestrichen).
 
 ## Pflicht in jedem Artikel-Ordner
-- `README.md` und `README.de.md`: Titel + Erscheinungsdatum, Link DE und (falls vorhanden) EN, Beschreibung (max. 3 Sätze), Voraussetzungen, anzupassende Platzhalter.
+- `README.md` und `README.de.md`: Titel + Erscheinungsdatum, sichtbarer Backlink zum Artikel oben (📖, mit Link zur anderen Sprache) und unten (⬅️), Beschreibung (max. 3 Sätze), Voraussetzungen, anzupassende Platzhalter.
 - Die Dateien selbst, kommentiert. Muss der Leser Werte eintragen oder die Datei anpassen: Endung `.example`.
 
 ## Bei jedem neuen Artikel

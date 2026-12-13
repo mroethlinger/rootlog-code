@@ -2,7 +2,9 @@
 
 # Mein Second Brain: ein Gedächtnis für die KI, das mir gehört
 
-Erschienen: 2026-12-07 · Artikel: [Deutsch](https://www.xabasul.de/2026/ai/second-brain-mit-claude-code-aufbauen/) · [English](https://www.xabasul.de/en/2026/ai/second-brain-mit-claude-code-aufbauen/)
+Erschienen: 2026-12-07
+
+📖 **Zum Artikel im Blog:** [Mein Second Brain: ein Gedächtnis für die KI, das mir gehört](https://www.xabasul.de/2026/ai/second-brain-mit-claude-code-aufbauen/) ([auf Englisch](https://www.xabasul.de/en/2026/ai/second-brain-mit-claude-code-aufbauen/))
 
 Prompts und Vorlagen, um mit Claude Code ein Second Brain aus Markdown-Dateien aufzubauen. Die Prompts richten die Struktur ein, lernen dich kennen und importieren deinen Bestand. Die Vorlagen zeigen Regeldatei und Memory-Format.
 
@@ -28,3 +30,7 @@ Prompts und Vorlagen, um mit Claude Code ein Second Brain aus Markdown-Dateien a
 - `.de` und `.example` aus dem Dateinamen entfernen.
 - Sprache und Bereich (privat **oder** geschäftlich, nie beides) in Prompt 1 und `CLAUDE.md` festlegen.
 - Platzhalter in spitzen Klammern ersetzen.
+
+---
+
+⬅️ **Zurück zum Artikel:** [Mein Second Brain: ein Gedächtnis für die KI, das mir gehört](https://www.xabasul.de/2026/ai/second-brain-mit-claude-code-aufbauen/)

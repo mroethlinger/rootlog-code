@@ -2,7 +2,9 @@
 
 # Icinga: your own checks and the command_endpoint trap
 
-Published: 2026-12-12 · Article: [English](https://www.xabasul.de/en/2026/automation/icinga-eigene-checks-command-endpoint/) · [Deutsch](https://www.xabasul.de/2026/automation/icinga-eigene-checks-command-endpoint/)
+Published: 2026-12-12
+
+📖 **Read the article on the blog:** [Icinga: your own checks and the command_endpoint trap](https://www.xabasul.de/en/2026/automation/icinga-eigene-checks-command-endpoint/) ([in German](https://www.xabasul.de/2026/automation/icinga-eigene-checks-command-endpoint/))
 
 A Bash plugin that checks the age of the newest file in a directory, plus the Icinga 2 objects to run it on the master or an agent.
 
@@ -24,3 +26,7 @@ A Bash plugin that checks the age of the newest file in a directory, plus the Ic
 ## Adjust before use
 
 Host names, addresses and paths. Install the plugin with `sudo install -o root -g root -m 0755 check_newest_file /usr/lib/nagios/plugins/`, then validate with `sudo icinga2 daemon -C`.
+
+---
+
+⬅️ **Back to the article:** [Icinga: your own checks and the command_endpoint trap](https://www.xabasul.de/en/2026/automation/icinga-eigene-checks-command-endpoint/)

@@ -2,7 +2,9 @@
 
 # An info display for Home Assistant on a Raspberry Pi 3
 
-Published: 2026-12-09 · Article: [English](https://www.xabasul.de/en/2026/home-assistant/info-display-home-assistant-raspberry-pi/) · [Deutsch](https://www.xabasul.de/2026/home-assistant/info-display-home-assistant-raspberry-pi/)
+Published: 2026-12-09
+
+📖 **Read the article on the blog:** [An info display for Home Assistant on a Raspberry Pi 3](https://www.xabasul.de/en/2026/home-assistant/info-display-home-assistant-raspberry-pi/) ([in German](https://www.xabasul.de/2026/home-assistant/info-display-home-assistant-raspberry-pi/))
 
 Turns an old Raspberry Pi 3 and a monitor into a Home Assistant info display with kiosk browser, MQTT display switch and motion control.
 
@@ -27,3 +29,7 @@ Turns an old Raspberry Pi 3 and a monitor into a Home Assistant info display wit
 ## Adjust before use
 
 IP addresses (`192.0.2.x` are documentation addresses), `USER_ID`, user `pi`, HDMI output name, entity IDs.
+
+---
+
+⬅️ **Back to the article:** [An info display for Home Assistant on a Raspberry Pi 3](https://www.xabasul.de/en/2026/home-assistant/info-display-home-assistant-raspberry-pi/)
