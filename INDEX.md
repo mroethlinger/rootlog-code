@@ -4,6 +4,7 @@ Newest first. Search with `Ctrl+F` for a tool or tag.
 
 | Date | Category | Title & folder | Tags/Tools | Blog |
 |---|---|---|---|---|
+| 2026-12-16 | ai | [Prompting with Purpose, part 4: AI research: check your sources](ai/2026-12-prompting-part4/) | Prompting, research | [EN](https://www.xabasul.de/en/2026/ai/prompten-recherche/) · [DE](https://www.xabasul.de/2026/ai/prompten-recherche/) |
 | 2026-12-15 | ai | [Prompting with Purpose, part 3: writing emails and guides with AI](ai/2026-12-prompting-part3/) | Prompting, templates | [EN](https://www.xabasul.de/en/2026/ai/prompten-dokumente-erstellen/) · [DE](https://www.xabasul.de/2026/ai/prompten-dokumente-erstellen/) |
 | 2026-12-14 | ai | [Prompting with Purpose, part 2: great results with few prompts](ai/2026-12-prompting-part2/) | Prompting | [EN](https://www.xabasul.de/en/2026/ai/prompten-wenige-prompts-top-ergebnisse/) · [DE](https://www.xabasul.de/2026/ai/prompten-wenige-prompts-top-ergebnisse/) |
 | 2026-12-12 | automation | [Icinga: your own checks and the command_endpoint trap](automation/2026-12-icinga-custom-checks/) | Icinga 2, Bash | [EN](https://www.xabasul.de/en/2026/automation/icinga-eigene-checks-command-endpoint/) · [DE](https://www.xabasul.de/2026/automation/icinga-eigene-checks-command-endpoint/) |
