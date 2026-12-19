@@ -4,6 +4,7 @@ Newest first. Search with `Ctrl+F` for a tool or tag.
 
 | Date | Category | Title & folder | Tags/Tools | Blog |
 |---|---|---|---|---|
+| 2026-12-17 | automation | [TIL: Redmine 6 and Entra ID login with Docker](automation/2026-12-redmine-entra-id-docker/) | Redmine, Docker Compose, Entra ID | [EN](https://www.xabasul.de/en/2026/automation/redmine-6-entra-id-docker-konfiguration/) · [DE](https://www.xabasul.de/2026/automation/redmine-6-entra-id-docker-konfiguration/) |
 | 2026-12-18 | ai | [Prompting with Purpose, part 6: Coding with AI: fixing errors](ai/2026-12-prompting-part6/) | Prompting, coding | [EN](https://www.xabasul.de/en/2026/ai/prompten-coding/) · [DE](https://www.xabasul.de/2026/ai/prompten-coding/) |
 | 2026-12-17 | ai | [Prompting with Purpose, part 5: evaluating Excel data with AI](ai/2026-12-prompting-part5/) | Prompting, Python, data analysis | [EN](https://www.xabasul.de/en/2026/ai/prompten-datenanalyse/) · [DE](https://www.xabasul.de/2026/ai/prompten-datenanalyse/) |
 | 2026-12-16 | ai | [Prompting with Purpose, part 4: AI research: check your sources](ai/2026-12-prompting-part4/) | Prompting, research | [EN](https://www.xabasul.de/en/2026/ai/prompten-recherche/) · [DE](https://www.xabasul.de/2026/ai/prompten-recherche/) |

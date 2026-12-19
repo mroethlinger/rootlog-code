@@ -10,9 +10,9 @@ Skripte, Konfigurationen und Prompts zu den Artikeln auf [www.xabasul.de](https:
 
 - 2026-12-18 · [Prompten mit Köpfchen, Teil 6: Programmieren mit KI: Fehler lösen](ai/2026-12-prompting-part6/README.de.md) · [Artikel](https://www.xabasul.de/2026/ai/prompten-coding/)
 - 2026-12-17 · [Prompten mit Köpfchen, Teil 5: Excel-Daten mit KI auswerten](ai/2026-12-prompting-part5/README.de.md) · [Artikel](https://www.xabasul.de/2026/ai/prompten-datenanalyse/)
+- 2026-12-17 · [TIL: Redmine 6 und Entra ID Login per Docker](automation/2026-12-redmine-entra-id-docker/README.de.md) · [Artikel](https://www.xabasul.de/2026/automation/redmine-6-entra-id-docker-konfiguration/)
 - 2026-12-16 · [Prompten mit Köpfchen, Teil 4: KI-Recherche: Quellen prüfen](ai/2026-12-prompting-part4/README.de.md) · [Artikel](https://www.xabasul.de/2026/ai/prompten-recherche/)
 - 2026-12-15 · [Prompten mit Köpfchen, Teil 3: E-Mails und Anleitungen mit KI schreiben](ai/2026-12-prompting-part3/README.de.md) · [Artikel](https://www.xabasul.de/2026/ai/prompten-dokumente-erstellen/)
-- 2026-12-14 · [Prompten mit Köpfchen, Teil 2: Mit wenigen Prompts zum Ergebnis](ai/2026-12-prompting-part2/README.de.md) · [Artikel](https://www.xabasul.de/2026/ai/prompten-wenige-prompts-top-ergebnisse/)
 
 ## Lizenz
 

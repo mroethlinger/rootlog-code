@@ -1,0 +1,10 @@
+# Excerpt for your compose.yaml (or a compose.override.yaml).
+# The redmine_entra_id plugin reads these three values ONLY from environment
+# variables. A .env file alone is not enough: it only substitutes ${...} inside
+# the Compose file, it does not inject anything into the container.
+services:
+  redmine:
+    environment:
+      ENTRA_ID_CLIENT_ID: ${ENTRA_ID_CLIENT_ID}
+      ENTRA_ID_TENANT_ID: ${ENTRA_ID_TENANT_ID}
+      ENTRA_ID_CLIENT_SECRET: ${ENTRA_ID_CLIENT_SECRET}
