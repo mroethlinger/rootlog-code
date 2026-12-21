@@ -1,0 +1,5 @@
+#!/bin/sh
+# Append the cross-signed intermediate to the served chain (keep a backup first).
+# Adjust the file names to your CA's cross-signed certificate.
+cp fullchain.pem fullchain-backup.pem
+cat cross-usertrust-to-r46.pem >> fullchain.pem

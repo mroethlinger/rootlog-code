@@ -1,0 +1,5 @@
+#!/bin/sh
+# Request a wildcard certificate via ACME (EAB) with the IONOS DNS challenge.
+export IONOS_API_KEY="<PREFIX>.<SECRET>"
+lego --server https://acme.ionos.com/directory --eab --kid "$EAB_KID" --hmac "$EAB_HMAC" \
+  --dns ionos --email you@example.com --domains '*.example.com' --domains example.com run
