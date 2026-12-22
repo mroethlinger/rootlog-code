@@ -1,0 +1,2 @@
+# One line in /root/.ssh/authorized_keys on the VPS. Replace the key with your own public key.
+restrict,command="/usr/local/sbin/set-home-ip" ssh-ed25519 AAAA... home-ip

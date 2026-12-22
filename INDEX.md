@@ -4,6 +4,7 @@ Newest first. Search with `Ctrl+F` for a tool or tag.
 
 | Date | Category | Title & folder | Tags/Tools | Blog |
 |---|---|---|---|---|
+| 2026-12-21 | homelab | [TIL: fail2ban locks out my own changing home IP](homelab/2026-12-fail2ban-home-ip/) | fail2ban, ufw, Bash, cron | [EN](https://www.xabasul.de/en/2026/homelab/til-fail2ban-sperrt-eigene-heim-ip/) · [DE](https://www.xabasul.de/2026/homelab/til-fail2ban-sperrt-eigene-heim-ip/) |
 | 2026-12-21 | homelab | [Paperless-ngx, part 1: from a pile of paper to full-text search](homelab/2026-12-paperless-ngx-install/) | Paperless-ngx, Docker Compose | [EN](https://www.xabasul.de/en/2026/homelab/paperless-ngx-grundlagen-installation/) · [DE](https://www.xabasul.de/2026/homelab/paperless-ngx-grundlagen-installation/) |
 | 2026-12-18 | ai | [Never give the AI your passwords – and still let it work](ai/2026-12-vaultwarden-ai-secrets/) | Vaultwarden, Bitwarden CLI, Python, Claude Code | [EN](https://www.xabasul.de/en/2026/ai/ki-keine-passwoerter-geben-vaultwarden/) · [DE](https://www.xabasul.de/2026/ai/ki-keine-passwoerter-geben-vaultwarden/) |
 | 2026-12-17 | automation | [TIL: Redmine 6 and Entra ID login with Docker](automation/2026-12-redmine-entra-id-docker/) | Redmine, Docker Compose, Entra ID | [EN](https://www.xabasul.de/en/2026/automation/redmine-6-entra-id-docker-konfiguration/) · [DE](https://www.xabasul.de/2026/automation/redmine-6-entra-id-docker-konfiguration/) |

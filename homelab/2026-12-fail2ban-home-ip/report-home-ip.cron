@@ -1,0 +1,2 @@
+# /etc/cron.d/report-home-ip (at home)
+*/5 * * * * root /usr/local/sbin/report-home-ip

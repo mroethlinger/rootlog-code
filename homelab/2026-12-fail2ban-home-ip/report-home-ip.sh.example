@@ -1,0 +1,9 @@
+#!/bin/bash
+# Runs at home (cron, every 5 minutes). Reports the current public IP to the VPS,
+# at once on change and otherwise at least hourly.
+# Adjust: key path and VPS host name.
+STATE=/var/lib/home-ip
+IP=$(curl -fsS --max-time 10 https://api.ipify.org) || exit 0
+if [ "$IP" != "$(cat "$STATE" 2>/dev/null)" ] || [ -z "$(find "$STATE" -mmin -60 2>/dev/null)" ]; then
+  ssh -i /root/.ssh/homeip_ed25519 -o BatchMode=yes root@vps.example.com "$IP" && echo "$IP" > "$STATE"
+fi
