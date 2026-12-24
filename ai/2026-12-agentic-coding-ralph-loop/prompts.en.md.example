@@ -1,0 +1,51 @@
+# Prompts: Ralph loop (English)
+
+Replace the placeholders in `<...>`.
+
+## 1. Requirements round
+
+```text
+I want to build <PROJECT>. Do not write any code yet. Ask me questions in rounds about technology and target machine,
+reachability and login, where the agent loop runs, budget and users. Mark every assumption of your own
+and put it to me. Measure what you can measure (memory, disk, versions) instead of guessing.
+```
+
+## 2. SPEC, PLAN and AGENTS
+
+```text
+From our decisions create three files:
+SPEC.md: requirements with testable acceptance criteria (I approve them before you continue).
+PLAN.md: task list for the SPEC, one testable criterion and one tick box per task.
+AGENTS.md: short rules (never delete or weaken tests, work only in this folder,
+invented test data only) and pitfalls you learn, which you add yourself.
+Walk every user journey from entry to end and add missing controls as tasks.
+```
+
+## 3. Loop and check script
+
+```text
+Write loop.sh, PROMPT.md and check.sh.
+loop.sh starts a new agent each round (Claude Code, non-interactive) with PROMPT.md, limits time and turns,
+then runs check.sh itself and stops according to the abort criteria (list in AGENTS.md).
+PROMPT.md: Read SPEC.md, PLAN.md, AGENTS.md. Take the topmost open task. First write a test
+that fails, then the code. At most three attempts. Run check.sh, tick off, commit, exit.
+check.sh: lint, PHPUnit and Playwright, stop at the first error.
+```
+
+## 4. Safe container
+
+```text
+Set up an unprivileged development container for me: a separate non-root user for the agent,
+no SSH keys and no password vault inside, firewall blocks the home network, check.sh and loop.sh
+are read-only for the agent, test data only. Show me commands so I can verify the restrictions myself.
+Do not run anything before I have seen the commands.
+```
+
+## 5. Small, tightly scoped task
+
+```text
+Task: <ONE NARROWLY DESCRIBED CHANGE>
+You only see these files: <SELECTION, TOGETHER BELOW ABOUT 16000 TOKENS>
+Done when these tests pass: <TEST FILES YOU MUST NOT CHANGE>
+Change only what is asked. Return changes as search-and-replace blocks, never shortened files.
+```

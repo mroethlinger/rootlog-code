@@ -1,0 +1,51 @@
+# Prompts: Ralph-Loop (Deutsch)
+
+Platzhalter in `<...>` anpassen.
+
+## 1. Anforderungsrunde
+
+```text
+Ich will <PROJEKT> bauen. Schreibe noch keinen Code. Stelle mir in Runden Fragen zu Technik und Zielrechner,
+Erreichbarkeit und Anmeldung, Ort der Agenten-Schleife, Budget und Nutzern. Markiere jede eigene Annahme
+und lege sie mir vor. Miss, was du messen kannst (Speicher, Platte, Versionen), statt zu schätzen.
+```
+
+## 2. SPEC, PLAN und AGENTS
+
+```text
+Lege aus unseren Entscheidungen drei Dateien an:
+SPEC.md: Anforderungen mit prüfbaren Abnahmekriterien (ich gebe sie frei, bevor es weitergeht).
+PLAN.md: Aufgabenliste zur SPEC, je Aufgabe ein prüfbares Kriterium und ein Häkchen.
+AGENTS.md: kurze Regeln (keine Tests löschen oder abschwächen, nur in diesem Ordner arbeiten,
+nur erfundene Testdaten) und gelernte Stolperfallen, die du selbst ergänzt.
+Gehe jeden Nutzerweg vom Einstieg bis zum Ende durch und ergänze fehlende Bedienelemente als Aufgaben.
+```
+
+## 3. Schleife und Prüfskript
+
+```text
+Schreibe loop.sh, PROMPT.md und check.sh.
+loop.sh startet je Runde einen neuen Agenten (Claude Code, nicht interaktiv) mit PROMPT.md, begrenzt Zeit und Züge,
+ruft danach selbst check.sh auf und stoppt nach den Abbruchkriterien (Liste in AGENTS.md).
+PROMPT.md: Lies SPEC.md, PLAN.md, AGENTS.md. Nimm die oberste offene Aufgabe. Schreibe zuerst einen Test,
+der fehlschlägt, dann den Code. Höchstens drei Versuche. Rufe check.sh auf, hake ab, committe, beende dich.
+check.sh: Lint, PHPUnit und Playwright, Abbruch beim ersten Fehler.
+```
+
+## 4. Sicherer Container
+
+```text
+Richte mir einen unprivilegierten Entwicklungs-Container ein: eigener Benutzer ohne Root für den Agenten,
+keine SSH-Schlüssel und kein Passworttresor darin, Firewall sperrt das Heimnetz, check.sh und loop.sh
+sind für den Agenten nur lesbar, nur Testdaten. Zeige mir Befehle, mit denen ich die Sperren selbst prüfe.
+Führe nichts aus, bevor ich die Befehle gesehen habe.
+```
+
+## 5. Kleine, eng geführte Aufgabe
+
+```text
+Aufgabe: <EINE ENG BESCHRIEBENE ÄNDERUNG>
+Du siehst nur diese Dateien: <AUSWAHL, ZUSAMMEN UNTER ETWA 16000 TOKEN>
+Fertig, wenn diese Tests grün sind: <TESTDATEIEN, DIE DU NICHT ÄNDERN DARFST>
+Ändere nur das Verlangte. Gib Änderungen als Such- und Ersetzungsblock aus, nie gekürzte Dateien.
+```

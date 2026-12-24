@@ -1,0 +1,3 @@
+# n8n HTTP Request node: managed devices from Microsoft Graph (read-only)
+GET https://graph.microsoft.com/v1.0/deviceManagement/managedDevices
+    ?$select=serialNumber,deviceName,manufacturer,model,operatingSystem,osVersion,userPrincipalName,lastSyncDateTime

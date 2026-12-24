@@ -1,0 +1,6 @@
+#!/bin/sh
+# Replace 104 with your VM ID. Run on the Proxmox host.
+qm agent 104 ping
+# Agent does not answer: stop the VM cleanly, then let HA start it again.
+qm shutdown 104
+ha-manager set vm:104 --state started

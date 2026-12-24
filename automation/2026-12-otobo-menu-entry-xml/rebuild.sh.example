@@ -1,0 +1,4 @@
+#!/bin/sh
+# Paths and user depend on your installation. Run as the OTOBO user.
+/opt/otobo/bin/otobo.Console.pl Maint::Config::Rebuild
+/opt/otobo/bin/otobo.Console.pl Maint::Cache::Delete

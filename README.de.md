@@ -8,12 +8,12 @@ Skripte, Konfigurationen und Prompts zu den Artikeln auf [www.xabasul.de](https:
 
 ## Neueste Einträge
 
-- 2026-12-21 · [TIL: fail2ban sperrt die eigene wechselnde Heim-IP](homelab/2026-12-fail2ban-home-ip/README.de.md) · [Artikel](https://www.xabasul.de/2026/homelab/til-fail2ban-sperrt-eigene-heim-ip/)
-- 2026-12-21 · [Paperless-ngx, Teil 1: vom Papierstapel zur Volltextsuche](homelab/2026-12-paperless-ngx-install/README.de.md) · [Artikel](https://www.xabasul.de/2026/homelab/paperless-ngx-grundlagen-installation/)
-- 2026-12-18 · [Der KI keine Passwörter geben – und sie trotzdem arbeiten lassen](ai/2026-12-vaultwarden-ai-secrets/README.de.md) · [Artikel](https://www.xabasul.de/2026/ai/ki-keine-passwoerter-geben-vaultwarden/)
-- 2026-12-18 · [Prompten mit Köpfchen, Teil 6: Programmieren mit KI: Fehler lösen](ai/2026-12-prompting-part6/README.de.md) · [Artikel](https://www.xabasul.de/2026/ai/prompten-coding/)
-- 2026-12-17 · [TIL: Alexa-Skill TLS-Handshake-Fehler und Zertifikatskette](home-assistant/2026-12-alexa-skill-tls-chain/README.de.md) · [Artikel](https://www.xabasul.de/2026/home-assistant/til-alexa-skill-tls-kette/)
-- 2026-12-17 · [Prompten mit Köpfchen, Teil 5: Excel-Daten mit KI auswerten](ai/2026-12-prompting-part5/README.de.md) · [Artikel](https://www.xabasul.de/2026/ai/prompten-datenanalyse/)
+- 2026-12-24 · [Ralph-Loop in der Praxis: Agentic Coding, Teil 1](ai/2026-12-agentic-coding-ralph-loop/README.de.md) · [Artikel](https://www.xabasul.de/2026/ai/agentic-coding-ralph-schleife/)
+- 2026-12-22 · [n8n im KI-Zeitalter: Die KI denkt, der Workflow liefert](automation/2026-12-n8n-intune-cmdb-sync/README.de.md) · [Artikel](https://www.xabasul.de/2026/automation/n8n-und-ki-intune-cmdb-abgleich/)
+- 2026-12-21 · [TIL: OTOBO-Menüeintrag fehlt, XML nicht in Custom](automation/2026-12-otobo-menu-entry-xml/README.de.md) · [Artikel](https://www.xabasul.de/2026/automation/til-otobo-menueintrag-xml-nicht-custom/)
+- 2026-12-17 · [TIL: QEMU Guest Agent antwortet erst nach Neustart](homelab/2026-12-qemu-agent-after-restart/README.de.md) · [Artikel](https://www.xabasul.de/2026/homelab/til-qemu-guest-agent-erst-nach-neustart/)
+- 2026-12-17 · [TIL: QEMU Guest Agent hängt, Backup scheitert](homelab/2026-12-qemu-agent-stop-pending/README.de.md) · [Artikel](https://www.xabasul.de/2026/homelab/til-qemu-guest-agent-stop-pending-backup/)
+
 ## Lizenz
 
 [MIT](LICENSE)

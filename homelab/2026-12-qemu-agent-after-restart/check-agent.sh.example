@@ -1,0 +1,9 @@
+#!/bin/sh
+# Replace 101 with your VM ID. Run on the Proxmox host.
+# Agent enabled in the config, but not yet active in the running VM?
+qm config 101 | grep agent
+qm pending 101
+# A full stop and start is needed; a reboot inside the guest is not enough.
+qm shutdown 101
+qm start 101
+qm agent 101 ping
