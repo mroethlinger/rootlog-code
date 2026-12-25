@@ -1,0 +1,14 @@
+# Once, with AD admin rights (the forest needs a KDS root key, see Add-KdsRootKey)
+New-ADServiceAccount -Name gmsaDfsrMon -DNSHostName gmsaDfsrMon.example.com `
+  -PrincipalsAllowedToRetrieveManagedPassword "DFSR-Monitoring-Hosts"
+
+# On the server that runs the check (member of that group): refresh the computer's
+# Kerberos ticket so the new membership applies without a reboot
+klist.exe -li 0x3e7 purge
+
+# On both replication members
+Add-LocalGroupMember -Group Administrators -Member 'EXAMPLE\gmsaDfsrMon$'
+
+# Run the Icinga agent as the gMSA
+sc.exe config icinga2 obj= 'EXAMPLE\gmsaDfsrMon$'
+Restart-Service icinga2
