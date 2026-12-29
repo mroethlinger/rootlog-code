@@ -1,0 +1,6 @@
+# /etc/ssh/sshd_config.d/10-gateway.conf
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+AllowGroups ssh-users
+X11Forwarding no

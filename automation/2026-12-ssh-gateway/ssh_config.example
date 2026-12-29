@@ -1,0 +1,12 @@
+# ~/.ssh/config on the workstation
+Host gateway
+    HostName gateway.example.com
+    User <YOUR_USER>
+    IdentityFile ~/.ssh/gateway_ed25519
+    IdentitiesOnly yes
+
+Host srv-*
+    ProxyJump gateway
+    User <SERVER_USER>
+    IdentityFile ~/.ssh/server_ed25519
+    IdentitiesOnly yes

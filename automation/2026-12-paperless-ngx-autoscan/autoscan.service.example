@@ -1,0 +1,16 @@
+[Unit]
+Description=Scan from the printer feeder into Paperless
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/autoscan/autoscan.py
+User=autoscan
+Environment=SCANNER_URL=http://192.0.2.50/eSCL
+Environment=TZ=Europe/Berlin
+StateDirectory=autoscan
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

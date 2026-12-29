@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# ai-tools: allow list for the AI key
+logger -t ai-tools -- "request: ${SSH_ORIGINAL_COMMAND:-empty}"
+case "${SSH_ORIGINAL_COMMAND:-}" in
+  fw-hosts)    exec /usr/local/bin/fw-hosts ;;
+  disk-usage)  exec df -h ;;
+  *)           echo "Not allowed" >&2; exit 1 ;;
+esac

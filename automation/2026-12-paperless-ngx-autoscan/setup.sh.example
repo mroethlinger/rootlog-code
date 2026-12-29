@@ -1,0 +1,23 @@
+#!/bin/sh
+# Run step by step from this folder; replace the printer address first.
+set -eu
+
+# 1. Does the printer speak eSCL?
+curl http://192.0.2.50/eSCL/ScannerCapabilities
+curl http://192.0.2.50/eSCL/ScannerStatus
+
+# 2. Packages (Debian/Ubuntu)
+sudo apt install python3-img2pdf python3-pil
+
+# 3. Service user; the UID must match the owner of the consume folder
+sudo useradd --system --no-create-home --uid 1000 autoscan
+
+# 4. Install script and unit
+sudo mkdir -p /opt/autoscan
+sudo cp autoscan.py /opt/autoscan/autoscan.py
+sudo cp autoscan.service.example /etc/systemd/system/autoscan.service
+
+# 5. Start and watch the log
+sudo systemctl daemon-reload
+sudo systemctl enable --now autoscan
+journalctl -u autoscan -f

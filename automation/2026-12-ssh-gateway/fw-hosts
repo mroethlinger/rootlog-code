@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# fw-hosts: lists the firewall's IP hosts (read only)
+set -euo pipefail
+source ~/.config/fw-api.env   # FW_HOST, FW_USER, FW_PASS
+
+curl --silent --show-error --fail \
+     --cacert ~/.config/fw-ca.pem \
+     --form 'reqxml=<-' \
+     "https://${FW_HOST}:4444/webconsole/APIController" <<XML
+<Request>
+  <Login><Username>${FW_USER}</Username><Password>${FW_PASS}</Password></Login>
+  <Get><IPHost></IPHost></Get>
+</Request>
+XML

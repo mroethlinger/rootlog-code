@@ -1,0 +1,2 @@
+# ~/.ssh/authorized_keys of the AI account on the gateway
+restrict,command="/usr/local/bin/ai-tools" ssh-ed25519 <PUBLIC_KEY> ai-assistant

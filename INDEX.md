@@ -4,6 +4,8 @@ Newest first. Search with `Ctrl+F` for a tool or tag.
 
 | Date | Category | Title & folder | Tags/Tools | Blog |
 |---|---|---|---|---|
+| 2026-12-29 | automation | [One SSH gateway for everything: servers, APIs and AI](automation/2026-12-ssh-gateway/) | OpenSSH, Bash, Sophos Firewall API | [EN](https://www.xabasul.de/en/2026/automation/ssh-gateway-automatisierung-ki/) · [DE](https://www.xabasul.de/2026/automation/ssh-gateway-automatisierung-ki/) |
+| 2026-12-28 | automation | [Scan automatically from the feeder (Paperless-ngx, part 2)](automation/2026-12-paperless-ngx-autoscan/) | Paperless-ngx, eSCL, Python, systemd | [EN](https://www.xabasul.de/en/2026/automation/paperless-ngx-automatisch-scannen/) · [DE](https://www.xabasul.de/2026/automation/paperless-ngx-automatisch-scannen/) |
 | 2026-12-25 | automation | [Monitoring DFS Replication with Icinga (gMSA)](automation/2026-12-dfsr-icinga-checks/) | Icinga, DFSR, PowerShell, gMSA | [EN](https://www.xabasul.de/en/2026/automation/dfs-replikation-ueberwachen-icinga/) · [DE](https://www.xabasul.de/2026/automation/dfs-replikation-ueberwachen-icinga/) |
 | 2026-12-24 | ai | [Ralph loop in practice: agentic coding, part 1](ai/2026-12-agentic-coding-ralph-loop/) | Claude Code, agentic coding, prompts | [EN](https://www.xabasul.de/en/2026/ai/agentic-coding-ralph-schleife/) · [DE](https://www.xabasul.de/2026/ai/agentic-coding-ralph-schleife/) |
 | 2026-12-22 | automation | [n8n in the age of AI: the AI thinks, the workflow delivers](automation/2026-12-n8n-intune-cmdb-sync/) | n8n, Microsoft Graph, Intune, CMDB, JavaScript | [EN](https://www.xabasul.de/en/2026/automation/n8n-und-ki-intune-cmdb-abgleich/) · [DE](https://www.xabasul.de/2026/automation/n8n-und-ki-intune-cmdb-abgleich/) |
