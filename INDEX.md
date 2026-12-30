@@ -4,6 +4,7 @@ Newest first. Search with `Ctrl+F` for a tool or tag.
 
 | Date | Category | Title & folder | Tags/Tools | Blog |
 |---|---|---|---|---|
+| 2026-12-30 | homelab | [A backup that actually runs (Homelab, part 2)](homelab/2026-12-proxmox-backup-usb/) | Proxmox VE, Proxmox Backup Server, Bash, cron | [EN](https://www.xabasul.de/en/2026/homelab/mein-homelab-backup-proxmox-usb/) · [DE](https://www.xabasul.de/2026/homelab/mein-homelab-backup-proxmox-usb/) |
 | 2026-12-29 | automation | [One SSH gateway for everything: servers, APIs and AI](automation/2026-12-ssh-gateway/) | OpenSSH, Bash, Sophos Firewall API | [EN](https://www.xabasul.de/en/2026/automation/ssh-gateway-automatisierung-ki/) · [DE](https://www.xabasul.de/2026/automation/ssh-gateway-automatisierung-ki/) |
 | 2026-12-28 | automation | [Scan automatically from the feeder (Paperless-ngx, part 2)](automation/2026-12-paperless-ngx-autoscan/) | Paperless-ngx, eSCL, Python, systemd | [EN](https://www.xabasul.de/en/2026/automation/paperless-ngx-automatisch-scannen/) · [DE](https://www.xabasul.de/2026/automation/paperless-ngx-automatisch-scannen/) |
 | 2026-12-25 | automation | [Monitoring DFS Replication with Icinga (gMSA)](automation/2026-12-dfsr-icinga-checks/) | Icinga, DFSR, PowerShell, gMSA | [EN](https://www.xabasul.de/en/2026/automation/dfs-replikation-ueberwachen-icinga/) · [DE](https://www.xabasul.de/2026/automation/dfs-replikation-ueberwachen-icinga/) |

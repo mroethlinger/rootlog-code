@@ -1,0 +1,30 @@
+#!/bin/bash
+# Nightly backup of all guests to a Proxmox Backup Server datastore on a USB disk.
+# Mounts the disk, backs up, prunes, collects garbage, unmounts, sends it to standby.
+# Copy to /usr/local/bin/nightly-backup.sh, make it executable, run as root on the host.
+
+# Cron does not have /usr/sbin in its PATH; without this line
+# proxmox-backup-manager and hdparm are not found.
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+DS=backup                        # name of the removable PBS datastore
+UUID=PARTITION-UUID-GOES-HERE    # partition UUID of the USB disk (see: blkid)
+rc=0
+
+echo "== $(date '+%F %T') start"
+mountpoint -q /mnt/datastore/$DS || proxmox-backup-manager datastore mount $DS || exit 1
+
+# pbs-local is the name of the PBS storage in Proxmox VE
+vzdump --all 1 --storage pbs-local --mode snapshot \
+  --prune-backups keep-daily=7,keep-weekly=4,keep-monthly=6 || rc=1
+proxmox-backup-manager garbage-collection start $DS || rc=1
+
+# Verify all backups on Sundays
+[ "$(date +%u)" = 7 ] && { proxmox-backup-manager verify $DS || rc=1; }
+
+# Find the disk behind the partition, unmount it and spin it down
+D=$(lsblk -no PKNAME "$(readlink -f /dev/disk/by-uuid/$UUID)")
+proxmox-backup-manager datastore unmount $DS && sleep 10 && hdparm -y /dev/$D >/dev/null || rc=1
+
+echo "== $(date '+%F %T') end rc=$rc"
+exit $rc

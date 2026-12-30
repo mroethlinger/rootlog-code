@@ -1,0 +1,15 @@
+#!/bin/sh
+# Restore test: bring a container back as a copy under a new, unused ID.
+# Replace 120 (original ID), 9120 (free test ID), TIMESTAMP and the storage names.
+# Run on the Proxmox host. The last step destroys container 9120, so check the ID.
+set -e
+
+pct restore 9120 pbs-local:backup/ct/120/TIMESTAMP --storage local-lvm --unique 1
+# Remove the network before the first start, otherwise the IP address exists twice
+pct set 9120 --delete net0 --onboot 0
+pct start 9120
+
+printf 'Check container 9120 now (pct enter 9120), then press Enter to remove it: '
+read -r _
+pct stop 9120
+pct destroy 9120 --purge

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Only needed if you keep extra files inside the datastore directory.
+# The user "backup" must be able to read them, otherwise garbage collection
+# aborts with "permission denied". Better: keep such files outside the datastore.
+chgrp -R backup /mnt/datastore/backup/extra
+chmod -R g+rX /mnt/datastore/backup/extra

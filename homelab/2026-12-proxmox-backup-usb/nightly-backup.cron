@@ -1,0 +1,2 @@
+# Copy to /etc/cron.d/nightly-backup (no dot in the file name). Runs at 1 am.
+0 1 * * * root /usr/local/bin/nightly-backup.sh >> /var/log/nightly-backup.log 2>&1
