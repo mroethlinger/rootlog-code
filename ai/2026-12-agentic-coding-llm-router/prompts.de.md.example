@@ -1,0 +1,129 @@
+# Prompts: LLM-Router (Deutsch)
+
+Platzhalter in `<...>` ersetzen. Die Scopes heißen `firma` (nur lokale Modelle) und `privat` (Cloud erlaubt).
+
+## 1. Grundgerüst des Routers
+
+```text
+Baue einen kleinen LLM-Router in Python, nur Standardbibliothek.
+- routing.json: Backends (Ollama lokal, Gemini, OpenRouter) mit Art, local true/false, Timeout, optional max_chars;
+  Modelle mit Backend und Note 0..1 je Rolle (fast, code, debug, docs, blog_draft, blog_review).
+- Aufruf: router.py ask ROLLE [--scope firma|privat] [-c DATEI ...] [-o DATEI] "Aufgabe"
+- Erst ausschliessen (Rolle, Groesse, abgeschaltet, Trennung), dann nach Note sortieren, bei Fehler oder Limit
+  naechstes Modell und Wartezeit merken. Rueckmeldung good/bad passt die Noten an, alles ins Log.
+- Kein Modell verfuegbar: eigener Exit-Code, kein stiller Ersatz.
+- API-Schluessel nur aus Umgebungsvariablen.
+Schreibe zuerst Tests mit gefaelschten Backends, dann den Code.
+```
+
+## 2. Rangfolge erklären
+
+```text
+Zeige mir mit "plan ROLLE" die Rangfolge fuer die Rolle <rolle> und erklaere Zeile fuer Zeile:
+Prior, Erfolgsquote, effektive Note und bei jedem uebersprungenen Modell den Grund. Aendere nichts.
+Sage, welches Modell ich als Naechstes pruefen sollte, weil seine Quote auf wenigen Aufrufen beruht.
+```
+
+## 3. Bench
+
+```text
+Baue bench.py fuer den Router. Material: nur fertige, private Aufgaben aus einem Ordner.
+- Aufgaben je Rolle: code (Funktion plus vorhandene Tests, 3 Laeufe je Modell, bestanden ja/nein, Sekunden),
+  draft (Briefing zu Entwurf, geprueft vom festen Pruefer), translate (Codebloecke muessen identisch bleiben),
+  review (10 fertige Artikel bewerten, Vergleich mit dem Konsens: mittlere Abweichung, Rangkorrelation).
+- Alle Kandidaten parallel, Wiederholung bei Limit mit steigender Wartezeit, Ergebnisse als JSON mit Datum in out/.
+- Ein Modell darf nie ein Ergebnis bewerten, das es selbst erzeugt hat.
+- Am Ende report.md: je Rolle eine Tabelle, keine Konfiguration aendern.
+Schreibe zuerst Tests mit gefaelschten Modellen.
+```
+
+## 4. Richter-Modell
+
+```text
+Du bewertest einen Artikelentwurf gegen sein Briefing. Gib nur JSON zurueck:
+{"treue": 1-10, "sprache": 1-10, "aufbau": 1-10, "erfunden": ["..."], "fehlt": ["..."]}
+treue = nur Fakten aus dem Briefing, nichts Erfundenes. sprache = fluessig, kein Fuelltext.
+aufbau = Kapitel und Reihenfolge wie im Briefing. Nenne bei erfunden und fehlt konkrete Stellen.
+Sei streng: 10 gibt es nur ohne jeden Mangel.
+```
+
+## 5. Neue Priors aus dem Bench
+
+```text
+Lies bench/out/*.json und die aktuelle routing.json. Schlage fuer jede Rolle neue Priors (0 bis 1) vor.
+Tabelle: Modell, Rolle, alter Prior, neuer Prior, Begruendung mit den Messwerten. Regeln: Bestanden und
+Treue zaehlen mehr als Tempo, ein Modell, das Codebloecke veraendert, bekommt in translate hoechstens 0,5,
+Aenderungen ueber 0,2 brauchen zwei Belege. Aendere die Datei nicht, ich entscheide.
+```
+
+## 6. Neues Modell aufnehmen
+
+```text
+Nimm das Modell <kennung> bei <backend> in routing.json auf: nur die Rollen <liste>, Prior 0,5.
+Starte danach je Rolle einen kurzen Aufruf mit "ask ROLLE --on <backend>", pruefe Antwort und Exit-Code
+und zeige "plan ROLLE". Ist das Modell nicht erreichbar, melde den Fehler und aendere nichts weiter.
+```
+
+## 7. Scope und Geheimnisprüfung
+
+```text
+Ergaenze den Router: --scope firma (Standard) laesst nur Backends mit local=true zu, privat auch Cloud.
+Sieht der Prompt inklusive Kontextdateien nach Passwort, Token oder privatem Schluessel aus, sind Cloud-Backends
+gesperrt, auch bei privat. Schreibe je Regel einen Test, auch fuer die Faelle, die abgelehnt werden muessen.
+```
+
+## 8. SPEC und PLAN
+
+```text
+Wir bauen <Projekt>. Schreibe noch keinen Code. Stelle mir zuerst Fragen zu Technik, Betriebsort, Zugriff,
+Nutzern und Budget und markiere deine eigenen Annahmen. Danach SPEC.md mit pruefbaren Abnahmekriterien.
+Nach meiner Freigabe PLAN.md: je Zeile eine Funktion oder ein Oberflaechenelement mit zu lesenden Dateien,
+zu schreibender Datei, Schnittstelle, Test, Abhaengigkeit, Groesse (S/M/L) und Arbeiter.
+Aufgabe plus Kontext hoechstens 8000 Token. Pruefe jeden Nutzerweg vom Anfang bis zum Ende.
+```
+
+## 9. Eine Aufgabe an den Arbeiter übergeben
+
+```text
+Ziel: <eine Funktion, ein Satz>
+Schnittstelle: <Signatur, Eingaben, Rueckgaben, Fehlerfaelle>
+Darf lesen: <Dateien>   Schreibt: <genau eine Datei>
+Regeln: nur das Verlangte aendern, keine neuen Abhaengigkeiten, Kommentare auf Englisch.
+Fertig, wenn: <Testbefehl> gruen ist.
+```
+
+## 10. Agenten-Schleife
+
+```text
+Schreibe agent_loop.py: liest task.md, schickt Aufgabe, Testbefehl, Projektdateien und die letzte Fehlermeldung
+an den Router, wendet die Antwort an und fuehrt die Tests in einer Wegwerf-VM per SSH aus (maximal N Runden).
+Testdateien sind geschuetzt. Lange Dateien nur per SEARCH/REPLACE-Bloecken; Antworten, die eine Datei stark
+kuerzen, ablehnen. Zurueck ans Modell gehen hoechstens 25 relevante Fehlerzeilen.
+Ohne Erfolg nach N Runden: eigener Exit-Code.
+```
+
+## 11. Fester Blog-Prüfer (ohne KI)
+
+```text
+Schreibe checks_blog.py ohne KI-Aufruf: Frontmatter und Pflichtfelder, Laenge von Titel (60) und Excerpt (160),
+3 bis 6 Tags, Woerter in einem Bereich, Kapitel laut Briefing, Platzhalter vollstaendig, Codebloecke in DE und EN
+gleich bis auf Kommentare, Hinweis auf KI als letzte Zeile, keine IP-Adressen oder Hostnamen ausser im Briefing.
+Ausgabe: kurze Liste {id, level, msg}, Exit-Code 1 bei Fehlern. Je Pruefung ein Test mit gutem und schlechtem Text.
+```
+
+## 12. Feedback in Aufgaben übersetzen
+
+```text
+Hier ist fremdes Feedback zu einem Artikel (eingefuegt). Mache aus jedem Punkt eine Aufgabe als JSON:
+{"id", "kapitel", "art": "rewrite|title|meta|needs_facts", "aufgabe"}.
+needs_facts heisst: mir fehlt ein Fakt, den du nicht erfinden darfst, formuliere die Frage an mich.
+Keine Punkte weglassen, keine Fakten ergaenzen.
+```
+
+## 13. Artikel schreiben und übersetzen
+
+```text
+Schreibe aus briefing.md einen Artikel in Deutsch (artikel-de.md) und uebersetze ihn (article-en.md).
+Erfinde keine Erlebnisse, Messwerte oder Fakten. Keine Firmennamen, Hostnamen, IP-Adressen.
+Befehle in Codebloecken bleiben in beiden Sprachen gleich. Am Ende ein Hinweis auf die KI-Unterstuetzung.
+```

@@ -1,0 +1,129 @@
+# Prompts: LLM router (English)
+
+Replace the placeholders in `<...>`. The scopes are called `firma` (company, local models only) and `privat` (private, cloud allowed).
+
+## 1. Router skeleton
+
+```text
+Build a small LLM router in Python, standard library only.
+- routing.json: backends (local Ollama, Gemini, OpenRouter) with type, local true/false, timeout, optional max_chars;
+  models with backend and a score 0..1 per role (fast, code, debug, docs, blog_draft, blog_review).
+- Call: router.py ask ROLE [--scope firma|privat] [-c FILE ...] [-o FILE] "task"
+- Exclude first (role, size, disabled, separation), then sort by score; on error or rate limit take the next model
+  and remember the waiting time. Feedback good/bad adjusts the scores, everything goes into a log.
+- No model available: a dedicated exit code, no silent substitute.
+- API keys from environment variables only.
+Write tests with fake backends first, then the code.
+```
+
+## 2. Explain the ranking
+
+```text
+Show me the ranking for role <role> with "plan ROLE" and explain it line by line:
+prior, success rate, effective score, and the reason for every skipped model. Change nothing.
+Say which model I should check next because its rate rests on few calls.
+```
+
+## 3. Benchmark
+
+```text
+Build bench.py for the router. Material: only finished, private tasks from one folder.
+- Tasks per role: code (function plus existing tests, 3 runs per model, passed yes/no, seconds),
+  draft (briefing to draft, checked by the fixed checker), translate (code blocks must stay identical),
+  review (rate 10 finished articles, compare with the consensus: mean deviation, rank correlation).
+- All candidates in parallel, retry on rate limit with growing wait, results as JSON with date in out/.
+- A model must never judge a result it produced itself.
+- At the end report.md: one table per role, do not change the configuration.
+Write tests with fake models first.
+```
+
+## 4. Judge model
+
+```text
+You rate an article draft against its briefing. Return JSON only:
+{"treue": 1-10, "sprache": 1-10, "aufbau": 1-10, "erfunden": ["..."], "fehlt": ["..."]}
+treue = only facts from the briefing, nothing invented. sprache = fluent, no filler.
+aufbau = chapters and order as in the briefing. Name concrete passages for erfunden and fehlt.
+Be strict: 10 only for a draft without any flaw.
+```
+
+## 5. New priors from the benchmark
+
+```text
+Read bench/out/*.json and the current routing.json. Propose new priors (0 to 1) for every role.
+Table: model, role, old prior, new prior, reason with the measured values. Rules: passing and fidelity
+count more than speed, a model that alters code blocks gets at most 0.5 in translate, changes above 0.2
+need two pieces of evidence. Do not change the file, I decide.
+```
+
+## 6. Add a new model
+
+```text
+Add model <id> on <backend> to routing.json: only the roles <list>, prior 0.5.
+Then run one short call per role with "ask ROLE --on <backend>", check answer and exit code,
+and show "plan ROLE". If the model is unreachable, report the error and change nothing else.
+```
+
+## 7. Scope and secret check
+
+```text
+Extend the router: --scope firma (company, the default) allows only backends with local=true, privat also cloud.
+If the prompt including context files looks like a password, token or private key, cloud backends are blocked,
+even with privat. Write one test per rule, including the cases that must be rejected.
+```
+
+## 8. SPEC and PLAN
+
+```text
+We are building <project>. Do not write code yet. First ask me about technology, where it runs, access,
+users and budget, and mark your own assumptions. Then SPEC.md with testable acceptance criteria.
+After my approval PLAN.md: one row per function or screen element with files to read, file to write,
+interface, test, dependency, size (S/M/L) and worker.
+Task plus context at most 8000 tokens. Walk through every user journey from start to end.
+```
+
+## 9. Hand one task to a worker
+
+```text
+Goal: <one function, one sentence>
+Interface: <signature, inputs, return values, error cases>
+May read: <files>   Writes: <exactly one file>
+Rules: change only what is asked, no new dependencies, comments in English.
+Done when: <test command> passes.
+```
+
+## 10. Agent loop
+
+```text
+Write agent_loop.py: reads task.md, sends task, test command, project files and the last error to the router,
+applies the answer and runs the tests in a disposable VM over SSH (at most N rounds).
+Test files are protected. Long files only via SEARCH/REPLACE blocks; reject answers that shrink a file
+drastically. At most 25 relevant error lines go back to the model.
+No success after N rounds: a dedicated exit code.
+```
+
+## 11. Fixed blog checker (no AI)
+
+```text
+Write checks_blog.py without any AI call: front matter and required fields, title (60) and excerpt (160) length,
+3 to 6 tags, word count in a range, chapters from the briefing, placeholders complete, code blocks in DE and EN
+equal apart from comments, AI notice as the last line, no IP addresses or host names except in the briefing.
+Output: a short list {id, level, msg}, exit code 1 on errors. One test per check with a good and a bad text.
+```
+
+## 12. Turn feedback into tasks
+
+```text
+Here is outside feedback on an article (pasted). Turn every point into a task as JSON:
+{"id", "chapter", "kind": "rewrite|title|meta|needs_facts", "task"}.
+needs_facts means: I lack a fact that you must not invent, phrase the question to me.
+Leave no point out, add no facts.
+```
+
+## 13. Write and translate an article
+
+```text
+Write an article in German (artikel-de.md) from briefing.md and translate it (article-en.md).
+Do not invent experiences, measurements or facts. No company names, host names or IP addresses.
+Commands in code blocks stay identical in both languages. End with a note on AI support.
+```
