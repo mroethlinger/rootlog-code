@@ -4,6 +4,7 @@ Newest first. Search with `Ctrl+F` for a tool or tag.
 
 | Date | Category | Title & folder | Tags/Tools | Blog |
 |---|---|---|---|---|
+| 2027-01-02 | homelab | [TIL: Wake-on-LAN only worked after two BIOS switches](homelab/2027-01-wake-on-lan-bios/) | Wake-on-LAN, Python, BIOS | [EN](https://www.xabasul.de/en/2027/homelab/til-wake-on-lan-bios-deep-sleep/) · [DE](https://www.xabasul.de/2027/homelab/til-wake-on-lan-bios-deep-sleep/) |
 | 2026-12-31 | ai | [Build an LLM router: rating models (agentic coding, part 2)](ai/2026-12-agentic-coding-llm-router/) | LLM router, Python, Ollama, prompts | [EN](https://www.xabasul.de/en/2026/ai/agentic-coding-multi-llm-router/) · [DE](https://www.xabasul.de/2026/ai/agentic-coding-multi-llm-router/) |
 | 2026-12-30 | homelab | [A backup that actually runs (Homelab, part 2)](homelab/2026-12-proxmox-backup-usb/) | Proxmox VE, Proxmox Backup Server, Bash, cron | [EN](https://www.xabasul.de/en/2026/homelab/mein-homelab-backup-proxmox-usb/) · [DE](https://www.xabasul.de/2026/homelab/mein-homelab-backup-proxmox-usb/) |
 | 2026-12-29 | automation | [One SSH gateway for everything: servers, APIs and AI](automation/2026-12-ssh-gateway/) | OpenSSH, Bash, Sophos Firewall API | [EN](https://www.xabasul.de/en/2026/automation/ssh-gateway-automatisierung-ki/) · [DE](https://www.xabasul.de/2026/automation/ssh-gateway-automatisierung-ki/) |
